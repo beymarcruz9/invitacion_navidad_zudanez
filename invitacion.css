@@ -1,0 +1,1387 @@
+/* =========================================================
+   ESTILO INVITACIÓN NAVIDEÑA — PERGAMINO CÁLIDO (ZUDAÑEZ)
+   ========================================================= */
+:root {
+  /* Paleta basada en las imágenes de referencia */
+  --paper-base: #efe6cf;
+  --paper-light: #f6efe0;
+  --paper-warm: #e8dcc0;
+  --paper-outer: #ddd0b3;
+  --paper-shadow: #d5c5a3;
+
+  --crimson: #b01e23;
+  --crimson-deep: #8f161b;
+  --crimson-soft: rgba(176, 30, 35, 0.12);
+
+  --sepia: #643118;
+  --sepia-dark: #4b2310;
+  --sepia-muted: #7f5339;
+
+  --gold: #c9a134;
+  --gold-bright: #e0be5a;
+  --gold-soft: #d9bd68;
+  --gold-dark: #8e6f1e;
+  --olive-gold: #8d7f2a;
+
+  --pine: #1f5f3a;
+  --white: #ffffff;
+  --whatsapp: #1fa855;
+  --whatsapp-hover: #178a44;
+
+  --font-display: 'Berkshire Swash', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --card-max: 560px;
+  --shadow-card: 0 22px 60px rgba(75, 45, 18, 0.22);
+  --shadow-soft: 0 10px 28px rgba(85, 52, 22, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.warm-invitation {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--sepia);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 240, 0.72), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(196, 174, 128, 0.45), transparent 45%),
+    linear-gradient(155deg, #e5dac0 0%, #d8c8a5 50%, #e1d4b7 100%);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.gate-active {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Partículas suaves doradas y blancas */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* =========================================================
+   1. PORTADA / SOBRE INTERACTIVO (ESTILO CREMA CÁLIDO)
+   ========================================================= */
+.envelope-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background:
+    linear-gradient(135deg, rgba(160, 140, 108, 0.14) 0%, transparent 32%, transparent 68%, rgba(145, 122, 88, 0.18) 100%),
+    linear-gradient(45deg, rgba(160, 140, 108, 0.12) 0%, transparent 30%, transparent 70%, rgba(145, 122, 88, 0.16) 100%),
+    radial-gradient(circle at 50% 42%, #faf5e8 0%, #efe4c8 62%, #e0d0ac 100%);
+  overflow-y: auto;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+}
+
+.envelope-gate.is-opening {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.gate-content {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 100%);
+  text-align: center;
+  animation: fadeUp 0.85s ease both;
+}
+
+.gate-badge {
+  display: inline-block;
+  padding: 0.36rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 161, 52, 0.65);
+  background: rgba(255, 252, 244, 0.82);
+  color: var(--sepia);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(100, 62, 24, 0.08);
+}
+
+.gate-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6.5vw, 2.9rem);
+  font-weight: 400;
+  color: var(--crimson);
+  margin: 0.7rem 0 0.25rem;
+  line-height: 1.15;
+}
+
+.gate-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 3.2vw, 1.32rem);
+  color: var(--sepia);
+  margin: 0 0 1.25rem;
+}
+
+.envelope-wrapper {
+  position: relative;
+  display: inline-block;
+  width: min(490px, 92vw);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: floatEnvelope 3.6s ease-in-out infinite;
+}
+
+.envelope-wrapper:hover,
+.envelope-wrapper:focus-visible {
+  transform: translateY(-6px) scale(1.02);
+  outline: none;
+}
+
+.envelope-glow {
+  position: absolute;
+  inset: 14% 12%;
+  background: radial-gradient(circle, rgba(201, 161, 52, 0.32), transparent 72%);
+  filter: blur(22px);
+  z-index: 0;
+}
+
+.envelope-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(72, 42, 16, 0.28));
+}
+
+.envelope-card-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 58%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  pointer-events: none;
+}
+
+.envelope-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.7rem, 2.2vw, 0.94rem);
+  color: var(--sepia-muted);
+}
+
+.envelope-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 3.2vw, 1.45rem);
+  color: var(--crimson);
+  line-height: 1.15;
+}
+
+.envelope-cta {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.98rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--crimson), #c9282e);
+  color: #fff9ec;
+  border: 1.5px solid var(--gold-bright);
+  font-size: clamp(0.68rem, 2vw, 0.84rem);
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(143, 22, 27, 0.3);
+  animation: pulseBtn 2.1s ease-in-out infinite;
+}
+
+.gate-hint {
+  margin: 0.9rem 0 0;
+  font-size: 0.86rem;
+  color: var(--sepia-muted);
+}
+
+/* =========================================================
+   2. LIENZO PRINCIPAL VERTICAL (ESTILO CANVA / PERGAMINO)
+   ========================================================= */
+.invitation-main {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 0;
+  animation: fadeInMain 0.8s ease both;
+}
+
+@media (min-width: 600px) {
+  .invitation-main {
+    padding: 1.5rem 1rem 3rem;
+  }
+}
+
+.card-canvas {
+  position: relative;
+  width: 100%;
+  max-width: var(--card-max);
+  margin: 0 auto;
+  overflow: hidden;
+  background:
+    /* Subtle envelope diagonal folds like Image 1 */
+    linear-gradient(146deg,
+      rgba(128, 108, 82, 0) 0%,
+      rgba(128, 108, 82, 0) 47.5%,
+      rgba(128, 108, 82, 0.14) 49.4%,
+      rgba(255, 252, 240, 0.45) 50.4%,
+      rgba(128, 108, 82, 0) 53%
+    ) 0 0 / 100% 660px no-repeat,
+    linear-gradient(34deg,
+      rgba(128, 108, 82, 0) 0%,
+      rgba(128, 108, 82, 0) 47.5%,
+      rgba(128, 108, 82, 0.13) 49.4%,
+      rgba(255, 252, 240, 0.4) 50.4%,
+      rgba(128, 108, 82, 0) 53%
+    ) 0 0 / 100% 660px no-repeat,
+    /* Soft cream ambient wash across the whole scroll */
+    radial-gradient(ellipse at 20% 4%, rgba(255, 253, 245, 0.72), transparent 36%),
+    radial-gradient(ellipse at 85% 32%, rgba(255, 253, 245, 0.55), transparent 35%),
+    radial-gradient(ellipse at 15% 65%, rgba(255, 253, 245, 0.5), transparent 32%),
+    radial-gradient(ellipse at 80% 88%, rgba(212, 193, 152, 0.35), transparent 38%),
+    linear-gradient(180deg, #f3ebda 0%, #f0e6ce 32%, #efe4c8 66%, #f2e8d1 100%);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 600px) {
+  .card-canvas {
+    border-radius: 22px;
+    border: 1px solid rgba(201, 161, 52, 0.35);
+  }
+}
+
+.card-section {
+  position: relative;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+/* =========================================================
+   SECCIÓN 1: PRESENTACIÓN, CAMPANAS Y FECHA (IMAGEN 1)
+   ========================================================= */
+.section-cover {
+  padding: 2.6rem 1.4rem 1.8rem;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.org-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 6.8vw, 2.55rem);
+  font-weight: 400;
+  color: var(--crimson);
+  line-height: 1.24;
+  margin: 0 0 1.1rem;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.org-heart {
+  color: var(--crimson);
+  display: inline-block;
+  font-family: 'Segoe UI Symbol', 'Apple Color Emoji', sans-serif;
+  font-size: 0.88em;
+  transform: translateY(-2px);
+}
+
+/* Banner de invitado personalizado (solo si viene ?invitado=...) */
+.guest-banner {
+  width: 100%;
+  max-width: 410px;
+  margin: 0.25rem auto 1.15rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(255, 252, 245, 0.78);
+  border: 1.5px dashed rgba(176, 30, 35, 0.38);
+  box-shadow: 0 6px 18px rgba(100, 56, 22, 0.08);
+}
+
+.guest-banner-label {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--sepia-muted);
+}
+
+.guest-banner-name {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  color: var(--crimson);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.guest-banner-passes {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.18rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(201, 161, 52, 0.18);
+  color: var(--sepia-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.invite-poem {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 4.9vw, 1.82rem);
+  color: var(--sepia);
+  line-height: 1.48;
+  margin: 0 0 0.7rem;
+  max-width: 430px;
+}
+
+.bells-ornament {
+  position: relative;
+  width: min(290px, 78%);
+  margin: 0.35rem auto 0.65rem;
+  animation: swingBell 5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.bells-ornament img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(90, 52, 18, 0.2));
+}
+
+.save-date-block {
+  margin-top: 0.35rem;
+}
+
+.save-date-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 6.2vw, 2.35rem);
+  color: var(--sepia);
+  margin: 0 0 0.45rem;
+  line-height: 1.18;
+}
+
+.save-date-day {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5.8vw, 2.15rem);
+  color: var(--sepia);
+  margin: 0 0 0.2rem;
+  line-height: 1.15;
+}
+
+.save-date-main {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 7.6vw, 2.85rem);
+  color: var(--sepia);
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.save-date-year {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7.8vw, 2.9rem);
+  color: var(--sepia);
+  margin: 0.15rem 0 0;
+  line-height: 1.1;
+}
+
+/* Cuenta regresiva compacta y cálida */
+.countdown-strip {
+  margin: 1.5rem auto 0;
+  width: 100%;
+  max-width: 400px;
+}
+
+.countdown-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--sepia-muted);
+  margin: 0 0 0.5rem;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.countdown-item {
+  padding: 0.55rem 0.25rem;
+  border-radius: 12px;
+  background: rgba(255, 252, 245, 0.72);
+  border: 1px solid rgba(201, 161, 52, 0.45);
+  box-shadow: 0 4px 12px rgba(95, 58, 22, 0.06);
+}
+
+.countdown-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4.4vw, 1.55rem);
+  color: var(--crimson);
+  line-height: 1.1;
+}
+
+.countdown-unit {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sepia-muted);
+}
+
+.countdown-status {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--crimson);
+}
+
+/* =========================================================
+   REPRODUCTOR DE MÚSICA RENOVADO (ESTILO VINTAGE CREMA)
+   ========================================================= */
+.music-bar-wrap {
+  padding: 0.6rem 1.25rem 1.2rem;
+}
+
+.music-strip {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 252, 244, 0.92), rgba(246, 236, 212, 0.92));
+  border: 1.5px solid rgba(201, 161, 52, 0.55);
+  box-shadow: 0 8px 22px rgba(95, 58, 22, 0.09);
+  position: relative;
+}
+
+.music-strip-top {
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+}
+
+.music-play-circle {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold-bright);
+  background: linear-gradient(145deg, var(--crimson), #96161b);
+  color: #fff9ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(143, 22, 27, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music-play-circle:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 18px rgba(143, 22, 27, 0.34);
+}
+
+.music-play-circle.is-playing {
+  animation: gentlePulse 2s ease-in-out infinite;
+}
+
+.music-meta {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.music-eyebrow {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive-gold);
+}
+
+.music-title {
+  margin: 0.05rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--sepia);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-status-text {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--sepia-muted);
+}
+
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+  flex-shrink: 0;
+  padding-right: 0.2rem;
+}
+
+.equalizer span {
+  width: 3px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--crimson), var(--gold));
+  transition: height 0.2s ease;
+}
+
+.equalizer.is-playing span {
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.equalizer.is-playing span:nth-child(2) { animation-delay: 0.16s; }
+.equalizer.is-playing span:nth-child(3) { animation-delay: 0.32s; }
+.equalizer.is-playing span:nth-child(4) { animation-delay: 0.12s; }
+.equalizer.is-playing span:nth-child(5) { animation-delay: 0.26s; }
+
+.music-strip-controls {
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.time-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sepia-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 28px;
+}
+
+.music-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(142, 111, 30, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+.music-range--seek {
+  flex: 1;
+}
+
+.music-range--vol {
+  width: 68px;
+}
+
+.music-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--crimson);
+  border: 2px solid #fff8ea;
+  box-shadow: 0 2px 5px rgba(80, 30, 12, 0.25);
+  cursor: pointer;
+}
+
+.music-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--crimson);
+  border: 2px solid #fff8ea;
+  box-shadow: 0 2px 5px rgba(80, 30, 12, 0.25);
+  cursor: pointer;
+}
+
+.music-vol-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: var(--sepia-muted);
+  margin-left: 0.15rem;
+}
+
+/* =========================================================
+   LUCES NAVIDEÑAS SVG (IMAGEN 2 Y 4)
+   ========================================================= */
+.lights-garland {
+  width: 100%;
+  margin: 0 auto;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.lights-garland svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bulb-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkleBulb 2.4s ease-in-out infinite;
+}
+
+.bulb-glow--alt {
+  animation-delay: 0.8s;
+}
+
+.bulb-glow--late {
+  animation-delay: 1.5s;
+}
+
+/* =========================================================
+   SECCIÓN 2: MISA, TEMPLO Y PASANTES 2026 (IMAGEN 2)
+   ========================================================= */
+.section-mass {
+  padding: 0 1.4rem 1.8rem;
+}
+
+.mass-time {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7.2vw, 2.75rem);
+  color: var(--sepia);
+  margin: 0.4rem 0 0.25rem;
+  line-height: 1.15;
+}
+
+.mass-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 6.6vw, 2.5rem);
+  color: var(--sepia);
+  margin: 0 0 1.1rem;
+  line-height: 1.2;
+}
+
+.church-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 440px;
+  margin: 0 auto 0.65rem;
+}
+
+.church-svg-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.church-svg-wrap svg {
+  width: min(175px, 100%);
+  height: auto;
+}
+
+.snowflake-svg-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.snowflake-svg-wrap svg {
+  width: min(110px, 68%);
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(178, 134, 34, 0.35));
+  animation: slowShimmer 4.5s ease-in-out infinite;
+}
+
+.church-location-text {
+  max-width: 430px;
+  margin: 0 auto 0.85rem;
+  text-align: center;
+}
+
+@media (min-width: 420px) {
+  .church-location-text {
+    text-align: right;
+    padding-right: 0.6rem;
+    margin-top: -1.6rem;
+  }
+}
+
+.temple-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5.8vw, 2.2rem);
+  color: var(--sepia);
+  margin: 0;
+  line-height: 1.22;
+}
+
+.temple-town {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 7.6vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sepia);
+  margin: 0.1rem 0 0;
+  line-height: 1.05;
+}
+
+/* Guirnalda de esferas rojas y doradas */
+.baubles-garland {
+  width: 100%;
+  margin: 0.9rem -0.2rem 0.65rem;
+  line-height: 0;
+}
+
+.baubles-garland svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bauble-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: swayBauble 5s ease-in-out infinite;
+}
+
+.bauble-sway--slow {
+  animation-duration: 6.2s;
+  animation-delay: 0.9s;
+}
+
+.bauble-sway--alt {
+  animation-duration: 4.7s;
+  animation-delay: 1.6s;
+}
+
+.pasantes-block {
+  margin-top: 0.85rem;
+  padding: 0.35rem 0.5rem 0.5rem;
+}
+
+.pasantes-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 6.2vw, 2.35rem);
+  color: var(--sepia);
+  margin: 0 0 0.45rem;
+}
+
+.pasantes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pasantes-list li {
+  font-family: var(--font-display);
+  font-size: clamp(1.62rem, 5.5vw, 2.05rem);
+  color: var(--sepia);
+  line-height: 1.25;
+}
+
+/* Divisor sutil entre bloques */
+.soft-rule {
+  width: 120px;
+  height: 1.5px;
+  margin: 0.85rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* =========================================================
+   SECCIÓN 3: RECEPCIÓN SOCIAL Y UBICACIÓN (IMAGEN 3)
+   ========================================================= */
+.section-reception {
+  padding: 2rem 1.4rem 1.4rem;
+}
+
+.reception-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 5.3vw, 2rem);
+  color: var(--sepia);
+  line-height: 1.38;
+  margin: 0 0 1.4rem;
+}
+
+.venue-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.58rem, 5.4vw, 2.05rem);
+  color: var(--sepia);
+  line-height: 1.36;
+  margin: 0 0 0.5rem;
+}
+
+.venue-sub {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--sepia-muted);
+  margin: 0 0 0.6rem;
+}
+
+.route-illustration {
+  width: min(260px, 76%);
+  margin: 0.1rem auto 1rem;
+}
+
+.route-illustration svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Tarjeta del mapa integrado */
+.map-card {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1.5px solid rgba(201, 161, 52, 0.5);
+  border-radius: 18px;
+  padding: 0.65rem;
+  box-shadow: var(--shadow-soft);
+  margin: 0 auto 0.95rem;
+}
+
+.map-frame-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(100, 49, 24, 0.12);
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 250px;
+  border: 0;
+  display: block;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-map {
+  background: linear-gradient(135deg, var(--crimson), #99181d);
+  color: #fff9ec;
+  border-color: var(--gold-bright);
+  box-shadow: 0 7px 18px rgba(143, 22, 27, 0.22);
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, var(--whatsapp), #168542);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(31, 168, 85, 0.28);
+}
+
+.btn-whatsapp:hover {
+  background: linear-gradient(135deg, #22b85d, var(--whatsapp-hover));
+}
+
+.btn-outline-warm {
+  background: rgba(255, 252, 244, 0.92);
+  color: var(--sepia);
+  border-color: rgba(142, 111, 30, 0.55);
+}
+
+.btn-outline-warm:hover {
+  background: var(--white);
+}
+
+/* =========================================================
+   SECCIÓN 4: GRUPO ZUYAWAR Y DESPEDIDA (IMÁGENES 3 Y 4)
+   ========================================================= */
+.section-party {
+  position: relative;
+  padding: 3.1rem 1.4rem 1.6rem;
+  overflow: hidden;
+}
+
+.gold-hanging-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gold-hanging-bg--top {
+  top: 0;
+  height: auto;
+}
+
+.gold-hanging-bg--bottom {
+  bottom: 0;
+  height: auto;
+}
+
+.gold-hanging-bg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.party-content {
+  position: relative;
+  z-index: 2;
+}
+
+.party-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5.8vw, 2.2rem);
+  color: var(--crimson);
+  line-height: 1.42;
+  margin: 0 auto 1.45rem;
+  max-width: 440px;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.72);
+}
+
+/* Tarjeta única para Grupo Musical 1: Grupo Zuyawar */
+.group-feature-card {
+  max-width: 440px;
+  margin: 0 auto 1.85rem;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 252, 245, 0.94);
+  border: 2px solid var(--gold);
+  box-shadow: 0 14px 32px rgba(95, 58, 22, 0.16);
+}
+
+.group-photo-wrap {
+  background: #0e0a09;
+  line-height: 0;
+}
+
+.group-photo-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.group-feature-body {
+  padding: 1rem 1.15rem 1.2rem;
+}
+
+.group-chip {
+  display: inline-block;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(176, 30, 35, 0.1);
+  color: var(--crimson);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.group-feature-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 5vw, 1.9rem);
+  color: var(--sepia-dark);
+  margin: 0.35rem 0 0.25rem;
+  line-height: 1.15;
+}
+
+.group-feature-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--sepia-muted);
+  margin: 0;
+}
+
+.closing-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 7.6vw, 2.95rem);
+  color: var(--crimson);
+  line-height: 1.32;
+  margin: 0.4rem 0 0.9rem;
+  text-shadow: 0 1px 0 rgba(255, 250, 236, 0.75);
+}
+
+/* =========================================================
+   SECCIÓN 5: CONFIRMA TU ASISTENCIA (IMAGEN 4)
+   ========================================================= */
+.section-rsvp {
+  padding: 0.6rem 1.1rem 2.2rem;
+}
+
+.rsvp-white-card {
+  position: relative;
+  background: var(--white);
+  border-radius: 18px;
+  padding: 1.55rem 1.35rem 1.65rem;
+  text-align: left;
+  box-shadow: 0 14px 36px rgba(90, 56, 20, 0.12);
+  border: 1px solid rgba(201, 161, 52, 0.24);
+}
+
+.rsvp-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.rsvp-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5.6vw, 2rem);
+  font-weight: 700;
+  color: var(--olive-gold);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.poinsettia-wrap {
+  width: 78px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 8px rgba(100, 30, 15, 0.18));
+}
+
+.poinsettia-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rsvp-contact {
+  margin: 0 0 1.1rem;
+  font-size: 0.86rem;
+  color: var(--sepia-muted);
+  line-height: 1.45;
+}
+
+.rsvp-contact strong {
+  color: var(--sepia);
+}
+
+.rsvp-contact a {
+  color: var(--crimson);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rsvp-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.form-field label {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--olive-gold);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid #dfd6c1;
+  background: #fdfbf6;
+  color: var(--sepia-dark);
+  font-size: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #a9987f;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  background: var(--white);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 161, 52, 0.18);
+}
+
+.rsvp-actions {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+/* =========================================================
+   PIE DE PÁGINA
+   ========================================================= */
+.card-footer {
+  padding: 1.4rem 1.4rem 5.4rem;
+  text-align: center;
+  border-top: 1px solid rgba(201, 161, 52, 0.32);
+  background: linear-gradient(180deg, rgba(232, 220, 192, 0.25), rgba(220, 204, 170, 0.55));
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 5vw, 1.8rem);
+  color: var(--crimson);
+  margin: 0 0 0.25rem;
+}
+
+.footer-sub {
+  font-size: 0.92rem;
+  color: var(--sepia);
+  margin: 0 0 0.2rem;
+}
+
+.footer-meta {
+  font-size: 0.8rem;
+  color: var(--sepia-muted);
+  margin: 0;
+}
+
+/* =========================================================
+   REPRODUCTOR FLOTANTE COMPACTO (ESTILO CREMA Y DORADO)
+   ========================================================= */
+.floating-player {
+  position: fixed;
+  right: 0.9rem;
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  z-index: 45;
+}
+
+.floating-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.9rem 0.42rem 0.45rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(201, 161, 52, 0.72);
+  background: rgba(255, 250, 238, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--sepia-dark);
+  box-shadow: 0 10px 26px rgba(72, 42, 16, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(72, 42, 16, 0.28);
+}
+
+.floating-disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--crimson), #96161b);
+  border: 1.5px solid var(--gold-bright);
+  color: #fff9ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.floating-disc.is-playing {
+  animation: spinDisc 4s linear infinite;
+}
+
+.floating-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.floating-text strong {
+  font-size: 0.76rem;
+  color: var(--sepia-dark);
+}
+
+.floating-text small {
+  font-size: 0.68rem;
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+/* =========================================================
+   TOAST DE NOTIFICACIÓN
+   ========================================================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 4.8rem;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  background: var(--sepia-dark);
+  color: #fff8ea;
+  border: 1px solid var(--gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(40, 20, 8, 0.35);
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* =========================================================
+   ANIMACIONES SUAVES
+   ========================================================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInMain {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatEnvelope {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pulseBtn {
+  0%, 100% { box-shadow: 0 6px 16px rgba(143, 22, 27, 0.28); }
+  50% { box-shadow: 0 8px 22px rgba(176, 30, 35, 0.44); }
+}
+
+@keyframes swingBell {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes swayBauble {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes twinkleBulb {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px rgba(255, 210, 90, 0.65)); }
+  50% { opacity: 0.72; filter: drop-shadow(0 0 1px rgba(255, 210, 90, 0.15)); }
+}
+
+@keyframes slowShimmer {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.96; }
+  50% { transform: scale(1.05) rotate(8deg); opacity: 1; }
+}
+
+@keyframes eqBounce {
+  0%, 100% { height: 5px; }
+  50% { height: 20px; }
+}
+
+@keyframes gentlePulse {
+  0%, 100% { box-shadow: 0 6px 14px rgba(143, 22, 27, 0.28); }
+  50% { box-shadow: 0 0 0 6px rgba(201, 161, 52, 0.22), 0 6px 16px rgba(143, 22, 27, 0.32); }
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   MÓVIL PEQUEÑO
+   ========================================================= */
+@media (max-width: 390px) {
+  .envelope-card-text {
+    width: 63%;
+  }
+
+  .music-vol-wrap {
+    display: none;
+  }
+
+  .church-row {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

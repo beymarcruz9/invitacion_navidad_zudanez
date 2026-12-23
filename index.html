@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Invitación — La agrupación Zudañences de Corazón</title>
+  <meta name="description" content="La agrupación Zudañences de Corazón te invita a compartir la Misa al Niño Jesús este Viernes 25 de Diciembre de 2026 a hrs. 10:00 am en el Templo San Juan Bautista, Zudáñez.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="invitacion.css">
+</head>
+<body class="warm-invitation gate-active">
+
+  <!-- Partículas suaves de nieve y destellos dorados -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Audio de fondo: Navidad Sobredosis -->
+  <audio id="bg-music" preload="metadata" loop>
+    <source src="navidada%20sobredosis.mp3" type="audio/mpeg">
+    Tu navegador no soporta la reproducción de audio.
+  </audio>
+
+  <!-- =========================================================
+       PORTADA: SOBRE INTERACTIVO (ESTILO CÁLIDO)
+       ========================================================= -->
+  <section id="envelope-gate" class="envelope-gate" aria-label="Apertura de invitación">
+    <div class="gate-content">
+      <span class="gate-badge">25 de Diciembre · Zudáñez – Sucre</span>
+
+      <h1 class="gate-heading">La agrupación Zudañences de Corazón <span class="org-heart" aria-hidden="true">❤</span></h1>
+      <p class="gate-subtitle">Misa al Niño Jesús &amp; Recepción Social</p>
+
+      <button id="open-envelope-btn" class="envelope-wrapper" type="button" aria-label="Presione aquí para abrir la invitación">
+        <div class="envelope-glow" aria-hidden="true"></div>
+        <img src="sobre.png" alt="Sobre navideño de invitación" class="envelope-img">
+
+        <div class="envelope-card-text">
+          <span id="envelope-eyebrow" class="envelope-eyebrow">Tienes una invitación especial</span>
+          <span id="envelope-guest-name" class="envelope-title">Navidad 2026</span>
+          <span class="envelope-cta">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Abrir invitación
+          </span>
+        </div>
+      </button>
+
+      <p class="gate-hint">Toca el sobre para ver la invitación y escuchar la música navideña</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL DE LA INVITACIÓN (ESTILO PERGAMINO)
+       ========================================================= -->
+  <main id="invitation-main" class="invitation-main" hidden>
+    <article class="card-canvas">
+
+      <!-- =====================================================
+           SECCIÓN 1: PRESENTACIÓN, CAMPANAS Y FECHA
+           ===================================================== -->
+      <section id="inicio" class="card-section section-cover">
+        <h1 class="org-title">
+          La agrupación Zudañences<br>
+          de Corazón <span class="org-heart" aria-hidden="true">❤</span>
+        </h1>
+
+        <!-- Banner personalizado si se abre con ?invitado=... -->
+        <div id="guest-banner" class="guest-banner" hidden>
+          <span class="guest-banner-label">Invitación especial para</span>
+          <p id="guest-banner-name" class="guest-banner-name"></p>
+          <span id="guest-banner-passes" class="guest-banner-passes" hidden></span>
+        </div>
+
+        <p class="invite-poem">
+          Te invita a compartir<br>
+          un día especial lleno de alegría,<br>
+          buenos momentos y espíritu<br>
+          navideño
+        </p>
+
+        <div class="bells-ornament">
+          <img src="campana.png" alt="Campanas doradas navideñas con muérdago">
+        </div>
+
+        <div class="save-date-block">
+          <p class="save-date-label">Agenda la fecha</p>
+          <p class="save-date-day">Viernes</p>
+          <p class="save-date-main">25 | Diciembre |</p>
+          <p class="save-date-year">2026</p>
+        </div>
+
+        <!-- Cuenta regresiva compacta -->
+        <div class="countdown-strip" aria-label="Cuenta regresiva para el 25 de diciembre">
+          <p class="countdown-caption">Faltan para celebrar junto al Niño Jesús</p>
+          <div class="countdown-grid">
+            <div class="countdown-item">
+              <span class="countdown-value" id="cd-days">00</span>
+              <span class="countdown-unit">Días</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="cd-hours">00</span>
+              <span class="countdown-unit">Horas</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="cd-minutes">00</span>
+              <span class="countdown-unit">Min</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="cd-seconds">00</span>
+              <span class="countdown-unit">Seg</span>
+            </div>
+          </div>
+          <p class="countdown-status" id="countdown-status" hidden></p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           REPRODUCTOR DE MÚSICA (ESTILO RENOVADO CREMA/DORADO)
+           ===================================================== -->
+      <section id="musica" class="music-bar-wrap" aria-label="Reproductor de música de fondo">
+        <div class="music-strip">
+          <div class="music-strip-top">
+            <button id="music-play-btn" type="button" class="music-play-circle" aria-label="Reproducir o pausar música navideña">
+              <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" hidden aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </button>
+
+            <div class="music-meta">
+              <span class="music-eyebrow">Música de fondo</span>
+              <h2 class="music-title">Navidad Sobredosis</h2>
+              <span id="music-play-label" class="music-status-text">Toca para reproducir</span>
+            </div>
+
+            <div class="equalizer" id="equalizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="music-strip-controls">
+            <span id="music-current-time" class="time-label">0:00</span>
+            <input id="music-seek" class="music-range music-range--seek" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción">
+            <span id="music-duration" class="time-label">0:00</span>
+
+            <div class="music-vol-wrap">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <input id="music-volume" class="music-range music-range--vol" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen de la música">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           LUCES NAVIDEÑAS SUPERIORES
+           ===================================================== -->
+      <div class="lights-garland" aria-hidden="true">
+        <svg viewBox="0 0 560 95" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cable ondulado -->
+          <path d="M-8,6 C30,58 145,58 175,18 C192,-2 162,-2 156,18 C148,58 295,62 340,18 C355,-1 326,-2 322,18 C316,58 468,62 568,6"
+                fill="none" stroke="#221d1a" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Bombillas -->
+          <g transform="translate(26,42) rotate(22)">
+            <rect x="-4" y="-9" width="8" height="8" rx="1.5" fill="#46423f"/>
+            <path class="bulb-glow" d="M-6,-1 C-8,12 -6,28 0,32 C6,28 8,12 6,-1 Z" fill="#c92622"/>
+            <path d="M-3,3 C-4,12 -3,20 -1,24" stroke="#ff9a8d" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </g>
+          <g transform="translate(95,52) rotate(6)">
+            <rect x="-4" y="-9" width="8" height="8" rx="1.5" fill="#46423f"/>
+            <path class="bulb-glow bulb-glow--alt" d="M-6,-1 C-8,12 -6,28 0,32 C6,28 8,12 6,-1 Z" fill="#f2b22e"/>
+            <path d="M-3,3 C-4,12 -3,20 -1,24" stroke="#fff3c4" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.75"/>
+          </g>
+          <g transform="translate(152,32) rotate(-18)">
+            <rect x="-4" y="-9" width="8" height="8" rx="1.5" fill="#46423f"/>
+            <path class="bulb-glow bulb-glow--late" d="M-6,-1 C-8,12 -6,28 0,32 C6,28 8,12 6,-1 Z" fill="#1b7a44"/>
+            <path d="M-3,3 C-4,12 -3,20 -1,24" stroke="#8de0b0" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </g>
+          <g transform="translate(216,49) rotate(12)">
+            <rect x="-4" y="-9" width="8" height="8" rx="1.5" fill="#46423f"/>
+            <path class="bulb-glow" d="M-6,-1 C-8,12 -6,28 0,32 C6,28 8,12 6,-1 Z" fill="#c92622"/>
+            <path d="M-3,3 C-4,12 -3,20 -1,24" stroke="#ff9a8d" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </g>
+          <g transform="translate(286,52) rotate(-8)">
+            <rect x="-4" y="-9" width="8" height="8" rx="1.5" fill="#46423f"/>
+            <path class="bulb-glow bulb-glow--alt" d="M-6,-1 C-8,12 -6,28 0,32 C6,28 8,12 6,-1 Z" fill="#f2b22e"/>
+            <path d="M-3,3 C-4,12 -3,20 -1,24" stroke="#fff3c4" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.75"/>
+          </g>
+          <g transform="translate(362,40) rotate(16)">
+            <rect x="-4" y="-9" width="8" height="8" rx="1.5" fill="#46423f"/>
+            <path class="bulb-glow bulb-glow--late" d="M-6,-1 C-8,12 -6,28 0,32 C6,28 8,12 6,-1 Z" fill="#1b7a44"/>
+            <path d="M-3,3 C-4,12 -3,20 -1,24" stroke="#8de0b0" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </g>
+          <g transform="translate(432,49) rotate(-4)">
+            <rect x="-4" y="-9" width="8" height="8" rx="1.5" fill="#46423f"/>
+            <path class="bulb-glow" d="M-6,-1 C-8,12 -6,28 0,32 C6,28 8,12 6,-1 Z" fill="#f2b22e"/>
+            <path d="M-3,3 C-4,12 -3,20 -1,24" stroke="#fff3c4" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.75"/>
+          </g>
+          <g transform="translate(502,38) rotate(-18)">
+            <rect x="-4" y="-9" width="8" height="8" rx="1.5" fill="#46423f"/>
+            <path class="bulb-glow bulb-glow--alt" d="M-6,-1 C-8,12 -6,28 0,32 C6,28 8,12 6,-1 Z" fill="#c92622"/>
+            <path d="M-3,3 C-4,12 -3,20 -1,24" stroke="#ff9a8d" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- =====================================================
+           SECCIÓN 2: HORARIO DE MISA, TEMPLO Y PASANTES 2026
+           ===================================================== -->
+      <section id="misa" class="card-section section-mass">
+        <p class="mass-time">Hrs. 10:00 am</p>
+        <h2 class="mass-title">Misa al Niño Jesús</h2>
+
+        <div class="church-row" aria-hidden="true">
+          <!-- Ilustración lineal del Templo -->
+          <div class="church-svg-wrap">
+            <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#36324d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Línea de suelo -->
+              <line x1="8" y1="138" x2="172" y2="138"/>
+              <!-- Cruz -->
+              <line x1="90" y1="12" x2="90" y2="29"/>
+              <line x1="83" y1="18" x2="97" y2="18"/>
+              <!-- Techo torre central -->
+              <polygon points="62,62 90,29 118,62"/>
+              <polygon points="66,62 90,34 114,62" stroke-width="1.2"/>
+              <!-- Torre central -->
+              <rect x="64" y="62" width="52" height="76"/>
+              <!-- Alas laterales -->
+              <polygon points="24,96 64,74 64,138 24,138"/>
+              <polygon points="156,96 116,74 116,138 156,138"/>
+              <polyline points="18,99 64,73"/>
+              <polyline points="162,99 116,73"/>
+              <!-- Ventanas torre -->
+              <path d="M82,78 V68 A8,8 0 0 1 98,68 V78 Z"/>
+              <line x1="90" y1="60" x2="90" y2="78"/>
+              <line x1="82" y1="70" x2="98" y2="70"/>
+              <path d="M80,104 V94 A10,10 0 0 1 100,94 V104 Z"/>
+              <line x1="90" y1="84" x2="90" y2="104"/>
+              <line x1="80" y1="95" x2="100" y2="95"/>
+              <!-- Puerta principal -->
+              <path d="M78,138 V120 A12,12 0 0 1 102,120 V138"/>
+              <circle cx="96" cy="126" r="1.4" fill="#36324d"/>
+              <!-- Ventanas laterales -->
+              <path d="M35,126 V111 A9,9 0 0 1 53,111 V126 Z"/>
+              <line x1="44" y1="102" x2="44" y2="126"/>
+              <line x1="35" y1="115" x2="53" y2="115"/>
+              <path d="M127,126 V111 A9,9 0 0 1 145,111 V126 Z"/>
+              <line x1="136" y1="102" x2="136" y2="126"/>
+              <line x1="127" y1="115" x2="145" y2="115"/>
+            </svg>
+          </div>
+
+          <!-- Copo de nieve dorado -->
+          <div class="snowflake-svg-wrap">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="goldSnow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f2d67a"/>
+                  <stop offset="50%" stop-color="#c99a2e"/>
+                  <stop offset="100%" stop-color="#e8c860"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(60,60)" stroke="url(#goldSnow)" stroke-linecap="round" fill="none">
+                <g>
+                  <line x1="0" y1="0" x2="0" y2="-48" stroke-width="4.2"/>
+                  <polyline points="-10,-32 0,-42 10,-32" stroke-width="3.2"/>
+                  <polyline points="-14,-18 0,-28 14,-18" stroke-width="2.8"/>
+                  <circle cx="0" cy="-48" r="2.8" fill="url(#goldSnow)" stroke="none"/>
+                </g>
+                <g transform="rotate(60)">
+                  <line x1="0" y1="0" x2="0" y2="-48" stroke-width="4.2"/>
+                  <polyline points="-10,-32 0,-42 10,-32" stroke-width="3.2"/>
+                  <polyline points="-14,-18 0,-28 14,-18" stroke-width="2.8"/>
+                  <circle cx="0" cy="-48" r="2.8" fill="url(#goldSnow)" stroke="none"/>
+                </g>
+                <g transform="rotate(120)">
+                  <line x1="0" y1="0" x2="0" y2="-48" stroke-width="4.2"/>
+                  <polyline points="-10,-32 0,-42 10,-32" stroke-width="3.2"/>
+                  <polyline points="-14,-18 0,-28 14,-18" stroke-width="2.8"/>
+                  <circle cx="0" cy="-48" r="2.8" fill="url(#goldSnow)" stroke="none"/>
+                </g>
+                <g transform="rotate(180)">
+                  <line x1="0" y1="0" x2="0" y2="-48" stroke-width="4.2"/>
+                  <polyline points="-10,-32 0,-42 10,-32" stroke-width="3.2"/>
+                  <polyline points="-14,-18 0,-28 14,-18" stroke-width="2.8"/>
+                  <circle cx="0" cy="-48" r="2.8" fill="url(#goldSnow)" stroke="none"/>
+                </g>
+                <g transform="rotate(240)">
+                  <line x1="0" y1="0" x2="0" y2="-48" stroke-width="4.2"/>
+                  <polyline points="-10,-32 0,-42 10,-32" stroke-width="3.2"/>
+                  <polyline points="-14,-18 0,-28 14,-18" stroke-width="2.8"/>
+                  <circle cx="0" cy="-48" r="2.8" fill="url(#goldSnow)" stroke="none"/>
+                </g>
+                <g transform="rotate(300)">
+                  <line x1="0" y1="0" x2="0" y2="-48" stroke-width="4.2"/>
+                  <polyline points="-10,-32 0,-42 10,-32" stroke-width="3.2"/>
+                  <polyline points="-14,-18 0,-28 14,-18" stroke-width="2.8"/>
+                  <circle cx="0" cy="-48" r="2.8" fill="url(#goldSnow)" stroke="none"/>
+                </g>
+                <circle cx="0" cy="0" r="8" fill="url(#goldSnow)" stroke="none"/>
+                <circle cx="0" cy="0" r="3.5" fill="#f7efda" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="church-location-text">
+          <p class="temple-line">Templo</p>
+          <p class="temple-line">San Juan Bautista</p>
+          <p class="temple-town">ZUDÁÑEZ</p>
+        </div>
+
+        <!-- Guirnalda de esferas colgantes rojas y doradas -->
+        <div class="baubles-garland" aria-hidden="true">
+          <svg viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="redBall" cx="35%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#f05a52"/>
+                <stop offset="55%" stop-color="#b91d22"/>
+                <stop offset="100%" stop-color="#6b0d11"/>
+              </radialGradient>
+              <radialGradient id="goldBall" cx="35%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#fae599"/>
+                <stop offset="55%" stop-color="#c99b31"/>
+                <stop offset="100%" stop-color="#7c5a14"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Esfera 1 -->
+            <g class="bauble-sway">
+              <line x1="34" y1="0" x2="34" y2="56" stroke="#c89e3c" stroke-width="1.3"/>
+              <rect x="29" y="54" width="10" height="6" rx="1" fill="#c89e3c"/>
+              <circle cx="34" cy="76" r="16" fill="url(#redBall)"/>
+              <path d="M20,73 Q34,82 48,73" fill="none" stroke="#f0d174" stroke-width="1.5"/>
+              <circle cx="34" cy="77" r="2.2" fill="#f7e2a0"/>
+            </g>
+            <!-- Esfera 2 -->
+            <g class="bauble-sway bauble-sway--slow">
+              <line x1="78" y1="0" x2="78" y2="76" stroke="#c89e3c" stroke-width="1.3"/>
+              <rect x="72" y="74" width="12" height="7" rx="1" fill="#c89e3c"/>
+              <circle cx="78" cy="100" r="20" fill="url(#goldBall)"/>
+              <path d="M59,94 Q78,104 97,94" fill="none" stroke="#fff3c8" stroke-width="1.5" opacity="0.7"/>
+              <path d="M60,104 Q78,113 96,104" fill="none" stroke="#8d6516" stroke-width="1.5" opacity="0.7"/>
+            </g>
+            <!-- Esfera 3 -->
+            <g class="bauble-sway bauble-sway--alt">
+              <line x1="120" y1="0" x2="120" y2="44" stroke="#c89e3c" stroke-width="1.2"/>
+              <rect x="116" y="42" width="8" height="5" rx="1" fill="#c89e3c"/>
+              <circle cx="120" cy="59" r="12" fill="url(#redBall)"/>
+              <circle cx="120" cy="59" r="1.8" fill="#fae599"/>
+            </g>
+            <!-- Esfera 4 -->
+            <g class="bauble-sway">
+              <line x1="168" y1="0" x2="168" y2="62" stroke="#c89e3c" stroke-width="1.3"/>
+              <rect x="163" y="60" width="10" height="6" rx="1" fill="#c89e3c"/>
+              <circle cx="168" cy="83" r="18" fill="url(#redBall)"/>
+              <path d="M156,70 L176,97 M163,66 L183,91 M151,78 L167,99" stroke="#f0cd72" stroke-width="2.1"/>
+            </g>
+            <!-- Esfera 5 -->
+            <g class="bauble-sway bauble-sway--slow">
+              <line x1="214" y1="0" x2="214" y2="54" stroke="#c89e3c" stroke-width="1.3"/>
+              <rect x="209" y="52" width="10" height="6" rx="1" fill="#c89e3c"/>
+              <circle cx="214" cy="73" r="16" fill="url(#redBall)"/>
+              <path d="M199,70 Q214,80 229,70" fill="none" stroke="#f4d883" stroke-width="1.5"/>
+            </g>
+            <!-- Esfera 6 (grande dorada central) -->
+            <g class="bauble-sway bauble-sway--alt">
+              <line x1="268" y1="0" x2="268" y2="82" stroke="#c89e3c" stroke-width="1.4"/>
+              <rect x="261" y="80" width="14" height="7" rx="1.5" fill="#c89e3c"/>
+              <circle cx="268" cy="110" r="24" fill="url(#goldBall)"/>
+              <path d="M245,103 Q268,116 291,103" fill="none" stroke="#fff3c8" stroke-width="1.8" opacity="0.7"/>
+              <path d="M247,116 Q268,128 289,116" fill="none" stroke="#8d6516" stroke-width="1.6" opacity="0.6"/>
+            </g>
+            <!-- Esfera 7 -->
+            <g class="bauble-sway">
+              <line x1="316" y1="0" x2="316" y2="48" stroke="#c89e3c" stroke-width="1.2"/>
+              <rect x="312" y="46" width="8" height="5" rx="1" fill="#c89e3c"/>
+              <circle cx="316" cy="63" r="12" fill="url(#redBall)"/>
+            </g>
+            <!-- Esfera 8 -->
+            <g class="bauble-sway bauble-sway--slow">
+              <line x1="364" y1="0" x2="364" y2="62" stroke="#c89e3c" stroke-width="1.3"/>
+              <rect x="359" y="60" width="10" height="6" rx="1" fill="#c89e3c"/>
+              <circle cx="364" cy="83" r="18" fill="url(#redBall)"/>
+              <path d="M352,70 L372,97 M359,66 L379,91 M347,78 L363,99" stroke="#f0cd72" stroke-width="2.1"/>
+            </g>
+            <!-- Esfera 9 -->
+            <g class="bauble-sway bauble-sway--alt">
+              <line x1="414" y1="0" x2="414" y2="54" stroke="#c89e3c" stroke-width="1.3"/>
+              <rect x="409" y="52" width="10" height="6" rx="1" fill="#c89e3c"/>
+              <circle cx="414" cy="73" r="16" fill="url(#redBall)"/>
+              <path d="M399,71 Q414,80 429,71" fill="none" stroke="#f0d174" stroke-width="1.5"/>
+            </g>
+            <!-- Esfera 10 -->
+            <g class="bauble-sway">
+              <line x1="468" y1="0" x2="468" y2="70" stroke="#c89e3c" stroke-width="1.3"/>
+              <rect x="462" y="68" width="12" height="7" rx="1" fill="#c89e3c"/>
+              <circle cx="468" cy="94" r="20" fill="url(#goldBall)"/>
+              <path d="M449,88 Q468,99 487,88" fill="none" stroke="#fff3c8" stroke-width="1.6" opacity="0.7"/>
+              <path d="M450,99 Q468,108 486,99" fill="none" stroke="#8d6516" stroke-width="1.5" opacity="0.65"/>
+            </g>
+            <!-- Esfera 11 -->
+            <g class="bauble-sway bauble-sway--slow">
+              <line x1="524" y1="0" x2="524" y2="58" stroke="#c89e3c" stroke-width="1.3"/>
+              <rect x="519" y="56" width="10" height="6" rx="1" fill="#c89e3c"/>
+              <circle cx="524" cy="79" r="17" fill="url(#redBall)"/>
+              <path d="M512,67 L532,92 M519,63 L539,86" stroke="#f0cd72" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pasantes-block">
+          <h3 class="pasantes-title">Pasantes 2026</h3>
+          <ul class="pasantes-list">
+            <li>Rómulo Prudencio R.</li>
+            <li>Harold Alcón A.</li>
+          </ul>
+        </div>
+
+        <div class="soft-rule" aria-hidden="true"></div>
+      </section>
+
+      <!-- =====================================================
+           SECCIÓN 3: RECEPCIÓN SOCIAL Y UBICACIÓN
+           ===================================================== -->
+      <section id="ubicacion" class="card-section section-reception">
+        <p class="reception-lead">
+          Pasada la ceremonia religiosa<br>
+          se invita a la recepción social
+        </p>
+
+        <p class="venue-text">
+          Salón de eventos Copa<br>
+          ubicado en la Zona 5
+        </p>
+        <p class="venue-sub">Zudáñez – Sucre</p>
+
+        <!-- Ilustración de ruta con pines rojo y verde -->
+        <div class="route-illustration" aria-hidden="true">
+          <svg viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg">
+            <!-- Camino punteado -->
+            <path d="M48,74 C98,64 132,76 118,108 C108,130 132,146 154,154"
+                  fill="none" stroke="#2c2926" stroke-width="2.6" stroke-dasharray="6 7" stroke-linecap="round"/>
+            <!-- Pin rojo (Templo) -->
+            <g transform="translate(46,42)">
+              <path d="M0,-28 C-16,-28 -27,-16 -27,-1 C-27,18 0,36 0,36 C0,36 27,18 27,-1 C27,-16 16,-28 0,-28 Z" fill="#dc2c2c"/>
+              <circle cx="0" cy="-3" r="10.5" fill="#f7eed8"/>
+            </g>
+            <!-- Pin verde (Salón Copa) -->
+            <g transform="translate(158,136)">
+              <path d="M0,-26 C-15,-26 -24,-15 -24,-1 C-24,16 0,32 0,32 C0,32 24,16 24,-1 C24,-15 15,-26 0,-26 Z" fill="#0d962f"/>
+              <circle cx="0" cy="-3" r="9.5" fill="#f7eed8"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Mapa de Google Maps (misma ubicación exacta) -->
+        <div class="map-card">
+          <div class="map-frame-wrap">
+            <iframe
+              title="Ubicación del Salón de eventos Copa en Google Maps"
+              src="https://maps.google.com/maps?q=-19.1202255,-64.7002971&z=17&hl=es&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps?q=-19.1202255,-64.7002971&z=17&hl=es" target="_blank" rel="noopener noreferrer" class="btn btn-map btn-full">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Abrir Ubicación en Google Maps
+        </a>
+      </section>
+
+      <!-- =====================================================
+           SECCIÓN 4: GRUPO ZUYAWAR (ÚNICO GRUPO) Y DESPEDIDA
+           ===================================================== -->
+      <section id="grupo" class="card-section section-party">
+        <!-- Adornos dorados colgantes de fondo (parte superior: regalo y esfera) -->
+        <div class="gold-hanging-bg gold-hanging-bg--top" aria-hidden="true">
+          <svg viewBox="0 0 560 320" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#d5b34a" stroke="#d5b34a" opacity="0.68">
+              <!-- Regalo izquierdo -->
+              <line x1="64" y1="0" x2="64" y2="148" stroke-width="3"/>
+              <path d="M64,144 Q48,130 44,142 Q50,150 64,148 Q78,150 84,142 Q80,130 64,144 Z"/>
+              <rect x="26" y="152" width="34" height="38" rx="2"/>
+              <rect x="68" y="152" width="34" height="38" rx="2"/>
+              <rect x="26" y="196" width="34" height="36" rx="2"/>
+              <rect x="68" y="196" width="34" height="36" rx="2"/>
+
+              <!-- Cuerdas largas decorativas -->
+              <line x1="196" y1="0" x2="196" y2="320" stroke-width="2.6"/>
+              <line x1="292" y1="0" x2="292" y2="320" stroke-width="2.8"/>
+              <line x1="382" y1="0" x2="382" y2="320" stroke-width="2.6"/>
+
+              <!-- Esfera derecha -->
+              <line x1="484" y1="0" x2="484" y2="165" stroke-width="3"/>
+              <rect x="476" y="160" width="16" height="9" rx="2"/>
+              <circle cx="484" cy="214" r="46"/>
+
+              <!-- Estrellitas y puntos -->
+              <polygon points="318,78 322,86 331,86 324,91 326,100 318,95 310,100 312,91 305,86 314,86"/>
+              <polygon points="122,110 126,118 135,118 128,123 130,132 122,127 114,132 116,123 109,118 118,118"/>
+              <circle cx="152" cy="54" r="6"/>
+              <circle cx="428" cy="96" r="7"/>
+              <circle cx="518" cy="58" r="5"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Adornos dorados de fondo (parte inferior: pino, estrella y regalo detrás de "No faltes") -->
+        <div class="gold-hanging-bg gold-hanging-bg--bottom" aria-hidden="true">
+          <svg viewBox="0 0 560 280" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#d5b34a" stroke="#d5b34a" opacity="0.65">
+              <!-- Pino dorado izq -->
+              <line x1="176" y1="0" x2="176" y2="56" stroke-width="2.8"/>
+              <polygon points="176,34 134,90 160,90 118,140 154,140 106,194 246,194 198,140 234,140 192,90 218,90"/>
+              <rect x="162" y="194" width="28" height="24"/>
+
+              <!-- Estrella grande centro -->
+              <line x1="292" y1="0" x2="292" y2="165" stroke-width="3"/>
+              <polygon points="292,130 307,174 352,174 316,200 330,244 292,218 254,244 268,200 232,174 277,174"/>
+
+              <!-- Regalo der -->
+              <line x1="406" y1="0" x2="406" y2="112" stroke-width="2.8"/>
+              <rect x="364" y="108" width="38" height="40" rx="2"/>
+              <rect x="410" y="108" width="38" height="40" rx="2"/>
+              <rect x="364" y="154" width="38" height="38" rx="2"/>
+              <rect x="410" y="154" width="38" height="38" rx="2"/>
+
+              <!-- Pequeñas estrellas y puntos -->
+              <polygon points="74,98 79,110 92,110 81,118 85,130 74,122 63,130 67,118 56,110 69,110"/>
+              <polygon points="484,210 488,220 499,220 490,226 494,236 484,230 474,236 478,226 469,220 480,220"/>
+              <circle cx="516" cy="118" r="7"/>
+              <circle cx="54" cy="212" r="6"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="party-content">
+          <h2 class="party-headline">
+            Habrá muchas sorpresas<br>
+            y diversión.<br>
+            Disfrutaremos en compañía<br>
+            del grupo Zuyawar
+          </h2>
+
+          <!-- Único grupo musical: Grupo 1 (grupomusical1.jpeg) -->
+          <div class="group-feature-card">
+            <div class="group-photo-wrap">
+              <img src="grupomusical1.jpeg" alt="Fotografía oficial del Grupo Zuyawar — Un solo sentimiento" loading="lazy">
+            </div>
+            <div class="group-feature-body">
+              <span class="group-chip">En Vivo · Recepción Social</span>
+              <h3 class="group-feature-name">Grupo Zuyawar</h3>
+              <p class="group-feature-quote">“Un solo sentimiento”</p>
+            </div>
+          </div>
+
+          <p class="closing-headline">
+            No faltes<br>
+            Te esperamos
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           LUCES NAVIDEÑAS INFERIORES
+           ===================================================== -->
+      <div class="lights-garland" aria-hidden="true">
+        <svg viewBox="0 0 560 58" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-8,28 C58,12 102,44 166,24 C232,4 282,46 352,24 C422,4 476,42 568,22"
+                fill="none" stroke="#221d1a" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Bombillas redondas de colores -->
+          <g transform="translate(52,26)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow" cx="0" cy="6" r="8" fill="#1e8e68"/>
+          </g>
+          <g transform="translate(106,36)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow bulb-glow--alt" cx="0" cy="6" r="8" fill="#e8c34c"/>
+          </g>
+          <g transform="translate(148,30)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow bulb-glow--late" cx="0" cy="6" r="8" fill="#cf2c29"/>
+          </g>
+          <g transform="translate(208,16)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow" cx="0" cy="6" r="8" fill="#f0c84b"/>
+          </g>
+          <g transform="translate(268,36)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow bulb-glow--alt" cx="0" cy="6" r="8" fill="#1d8560"/>
+          </g>
+          <g transform="translate(328,31)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow bulb-glow--late" cx="0" cy="6" r="8" fill="#5e9ad6"/>
+          </g>
+          <g transform="translate(388,18)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow" cx="0" cy="6" r="8" fill="#cf2c29"/>
+          </g>
+          <g transform="translate(454,34)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow bulb-glow--alt" cx="0" cy="6" r="8" fill="#e8c34c"/>
+          </g>
+          <g transform="translate(508,28)">
+            <rect x="-3" y="-6" width="6" height="5" fill="#46423f"/>
+            <circle class="bulb-glow bulb-glow--late" cx="0" cy="6" r="8" fill="#1e8e68"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- =====================================================
+           SECCIÓN 5: CONFIRMA TU ASISTENCIA (TARJETA BLANCA)
+           ===================================================== -->
+      <section id="confirmacion" class="section-rsvp">
+        <div class="rsvp-white-card">
+          <div class="rsvp-top-row">
+            <h2 class="rsvp-title">Confirma tu asistencia</h2>
+
+            <!-- Flor de Nochebuena (Poinsettia) SVG -->
+            <div class="poinsettia-wrap" aria-hidden="true">
+              <svg viewBox="0 0 110 105" xmlns="http://www.w3.org/2000/svg">
+                <!-- Hojas verdes -->
+                <path d="M55,52 C32,20 12,18 10,22 C16,44 36,54 55,52 Z" fill="#1f6327"/>
+                <path d="M55,52 C78,18 98,16 100,20 C94,42 74,54 55,52 Z" fill="#17521e"/>
+                <path d="M55,56 C24,62 12,84 18,90 C40,86 54,72 55,56 Z" fill="#17521e"/>
+                <path d="M55,56 C86,62 98,84 92,90 C70,86 56,72 55,56 Z" fill="#1f6327"/>
+                <!-- Pétalos rojos externos -->
+                <path d="M55,52 C46,24 52,8 55,6 C58,8 64,24 55,52 Z" fill="#a8151a"/>
+                <path d="M55,52 C34,34 14,34 10,42 C18,54 36,58 55,52 Z" fill="#bd191f"/>
+                <path d="M55,52 C76,34 96,34 100,42 C92,54 74,58 55,52 Z" fill="#9c1318"/>
+                <path d="M55,52 C38,70 30,90 36,96 C50,90 58,72 55,52 Z" fill="#a8151a"/>
+                <path d="M55,52 C72,70 80,90 74,96 C60,90 52,72 55,52 Z" fill="#bd191f"/>
+                <!-- Pétalos rojos internos -->
+                <path d="M55,52 C36,28 24,20 26,18 C36,20 50,36 55,52 Z" fill="#d9242a"/>
+                <path d="M55,52 C74,28 86,20 84,18 C74,20 60,36 55,52 Z" fill="#d9242a"/>
+                <path d="M55,52 C32,56 18,68 20,72 C32,74 48,62 55,52 Z" fill="#e02c32"/>
+                <path d="M55,52 C78,56 92,68 90,72 C78,74 62,62 55,52 Z" fill="#cc2026"/>
+                <path d="M55,52 C52,72 54,88 55,90 C56,88 58,72 55,52 Z" fill="#d9242a"/>
+                <!-- Centro dorado -->
+                <circle cx="52" cy="49" r="3" fill="#f0c84b"/>
+                <circle cx="58" cy="49" r="3" fill="#d8a82e"/>
+                <circle cx="55" cy="54" r="3" fill="#f0c84b"/>
+                <circle cx="50" cy="54" r="2.2" fill="#e6ba38"/>
+                <circle cx="60" cy="54" r="2.2" fill="#e6ba38"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="rsvp-contact">
+            Encargada: <strong>Mirza Salinas Castillo</strong> · WhatsApp: <a href="tel:+59157433103">+591 57433103</a>
+          </p>
+
+          <form id="rsvp-form" class="rsvp-form">
+            <div class="form-field">
+              <label for="guest-name">Nombre</label>
+              <input type="text" id="guest-name" name="guestName" placeholder="Tu nombre o familia" required>
+            </div>
+
+            <div class="form-field">
+              <label for="guest-count">Cantidad de personas</label>
+              <select id="guest-count" name="guestCount">
+                <option value="1 persona">1 persona</option>
+                <option value="2 personas" selected>2 personas</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas">4 personas</option>
+                <option value="5 o más personas">5 o más personas</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="guest-note">Mensaje navideño (Opcional)</label>
+              <textarea id="guest-note" name="guestNote" rows="2" placeholder="¡Ahí estaremos celebrando junto al Niño Jesús!"></textarea>
+            </div>
+
+            <div class="rsvp-actions">
+              <button type="submit" class="btn btn-whatsapp btn-full">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.531-.156.141-.313.297-.141.609.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.25.688-.156.281.094 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                </svg>
+                Confirmar por WhatsApp
+              </button>
+
+              <button id="share-btn" type="button" class="btn btn-outline-warm btn-full">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                Compartir Invitación
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PIE DE PÁGINA
+           ===================================================== -->
+      <footer class="card-footer">
+        <p class="footer-title">¡Feliz Navidad!</p>
+        <p class="footer-sub"><strong>La agrupación Zudañences de Corazón</strong> <span class="org-heart" aria-hidden="true">❤</span></p>
+        <p class="footer-meta">Viernes 25 de Diciembre de 2026 · Hrs. 10:00 am · Zudáñez – Sucre</p>
+      </footer>
+
+    </article>
+
+    <!-- Reproductor flotante compacto (estilo crema/dorado) -->
+    <div id="floating-player" class="floating-player" hidden>
+      <button id="floating-toggle-btn" type="button" class="floating-toggle-btn" aria-label="Reproducir o pausar música navideña">
+        <span class="floating-disc" id="floating-disc" aria-hidden="true">♪</span>
+        <span class="floating-text">
+          <strong>Navidad Sobredosis</strong>
+          <small id="floating-status">Pausado</small>
+        </span>
+      </button>
+    </div>
+
+    <!-- Notificación breve -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

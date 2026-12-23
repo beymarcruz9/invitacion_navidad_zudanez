@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Panel de Organizadora — Fiesta del Niño | Grupo Zudañences de Corazón</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="organizer-page">
+
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="org-header">
+    <div class="container">
+      <div class="org-header-card">
+        <img src="esquina.png" alt="" class="card-corner card-corner--tl" aria-hidden="true">
+        <img src="esquina.png" alt="" class="card-corner card-corner--tr" aria-hidden="true">
+
+        <div class="org-header-inner">
+          <img src="campana.png" alt="" class="org-crest" aria-hidden="true">
+          <span class="badge-pill">Uso Exclusivo de la Organizadora</span>
+          <h1 class="org-title">Gestión de Invitados</h1>
+          <p class="org-subtitle">
+            Fiesta del Niño · <strong>Grupo Zudañences de Corazón ❤️</strong>
+          </p>
+          <p class="org-desc">
+            Anota el nombre de cada invitado o familia. Cada persona recibirá un <strong>enlace único e independiente</strong> para que su nombre aparezca en su sobre e invitación y no se mezcle al enviarlo por WhatsApp.
+          </p>
+          <div class="org-header-actions">
+            <a id="view-generic-link" href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Ver Invitación General ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="org-main">
+    <div class="container org-stack">
+
+      <!-- Configuración del enlace web publicado -->
+      <section class="org-card" aria-label="Configuración de enlace web">
+        <h2 class="org-section-title">1. Enlace de tu Invitación</h2>
+        <p class="org-help">
+          Este es el enlace base de tu página web donde se agregará automáticamente el nombre de cada invitado. Si ya subiste la página a internet, verifica que aquí aparezca la dirección pública (ej. <code>https://...</code>).
+        </p>
+        <div class="org-url-row">
+          <input type="url" id="base-url-input" class="org-input" placeholder="https://tu-pagina.com/index.html" aria-label="Enlace base de la invitación">
+          <button id="reset-base-url-btn" type="button" class="btn btn-outline org-btn-sm">Detectar automático</button>
+        </div>
+        <p id="base-url-status" class="org-field-hint" style="margin: 0.55rem 0 0;"></p>
+        <p id="local-file-warning" class="org-warning" hidden>
+          ⚠️ Estás abriendo el archivo desde tu dispositivo (<code>file://</code>). Para enviar links por WhatsApp que tus invitados puedan abrir desde sus celulares, primero sube los archivos a internet y pega arriba la dirección <code>https://...</code> de tu página.
+        </p>
+      </section>
+
+      <!-- Agregar invitados -->
+      <section class="org-card" aria-label="Agregar invitados">
+        <h2 class="org-section-title">2. Anotar Invitados</h2>
+
+        <div class="org-tabs" role="tablist">
+          <button id="tab-single" type="button" class="org-tab is-active" role="tab" aria-selected="true">Agregar uno por uno</button>
+          <button id="tab-bulk" type="button" class="org-tab" role="tab" aria-selected="false">Pegar lista de nombres</button>
+        </div>
+
+        <!-- Formulario individual -->
+        <form id="add-guest-form" class="org-form">
+          <div class="org-form-grid">
+            <div class="form-field">
+              <label for="org-guest-name">Invitación para (Nombre o Familia) *</label>
+              <input type="text" id="org-guest-name" placeholder="Ej. Familia Quispe Mamani" required maxlength="80">
+            </div>
+
+            <div class="form-field">
+              <label for="org-guest-passes">Pases / Personas (Opcional)</label>
+              <select id="org-guest-passes">
+                <option value="">Sin especificar</option>
+                <option value="1">1 persona</option>
+                <option value="2">2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+                <option value="5">5 o más personas</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="org-guest-phone">WhatsApp del invitado (Opcional)</label>
+              <input type="tel" id="org-guest-phone" placeholder="Ej. +591 71234567" maxlength="25">
+            </div>
+          </div>
+
+          <p class="org-field-hint">
+            Si dejas el teléfono vacío, al pulsar <strong>Enviar por WhatsApp</strong> se abrirá tu lista de contactos de WhatsApp para que elijas a quién enviárselo.
+          </p>
+
+          <button type="submit" class="btn btn-primary">
+            + Anotar Invitado y Generar Link Único
+          </button>
+        </form>
+
+        <!-- Formulario masivo -->
+        <form id="bulk-guest-form" class="org-form" hidden>
+          <div class="form-field">
+            <label for="org-bulk-names">Escribe o pega los nombres (uno por línea)</label>
+            <textarea id="org-bulk-names" rows="5" placeholder="Familia Mendoza&#10;Sra. Juana Flores&#10;Carlos Rivera y esposa"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            + Generar Todos los Links
+          </button>
+        </form>
+      </section>
+
+      <!-- Lista de invitados y envío -->
+      <section class="org-card" aria-label="Lista de invitados">
+        <div class="org-list-header">
+          <div>
+            <h2 class="org-section-title">3. Lista de Invitados y Envío</h2>
+            <p class="org-stats" id="org-stats">0 invitados · 0 enviados · 0 pendientes</p>
+          </div>
+
+          <div class="org-filters">
+            <input type="search" id="org-search" class="org-input org-search-input" placeholder="Buscar nombre..." aria-label="Buscar invitado">
+            <select id="org-filter-status" class="org-select" aria-label="Filtrar por estado">
+              <option value="all">Todos</option>
+              <option value="pending">Pendientes</option>
+              <option value="sent">Enviados</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="guest-list-empty" class="org-empty">
+          <p>Todavía no hay invitados anotados. Agrega el primer nombre arriba para generar su enlace único de invitación.</p>
+        </div>
+
+        <ul id="guest-list" class="guest-list"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer org-footer">
+    <div class="container">
+      <p class="footer-sub">Panel de Invitaciones · <strong>Grupo Zudañences de Corazón ❤️</strong></p>
+      <p class="footer-meta">Confirmaciones de tus invitados llegarán al WhatsApp de Mirza Salinas Castillo (+591 57433103)</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="organizadora.js"></script>
+</body>
+</html>
