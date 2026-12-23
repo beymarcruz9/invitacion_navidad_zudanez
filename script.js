@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updateCountdown, 1000);
 
   /* =========================================================
-     4. CONFIRMACIÓN POR WHATSAPP (+591 57433103)
+     4. CONFIRMACIÓN POR WHATSAPP (+591 73416903)
      ========================================================= */
   rsvpForm?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
       message += `\n💌 *Mensaje:* ${guestNote}`;
     }
 
-    const whatsappUrl = `https://wa.me/59157433103?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/59173416903?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 
